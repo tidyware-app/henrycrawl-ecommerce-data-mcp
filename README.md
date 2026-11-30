@@ -135,3 +135,6 @@ Every call also returns `count`, `credits_charged` and `credits_left`, so your a
 - **Refunds:** Polar Software, Inc. is the merchant of record. Email us, or request the refund yourself from the Polar customer portal (`https://polar.sh/tidyware/portal`). Refunds asked for within 7 days of a charge are given in full. Unused credits at the end of a month are not refunded.
 - **Cancelling** never needs us either: do it yourself in the same portal (**Manage subscription**).
 - You can also open an issue on any HenryCrawl actor page at `https://apify.com/henrycrawl` (Issues tab) if you already have an Apify account. Using the MCP server itself never needs one.
+
+## Custom data work
+Need data from a public website this server does not cover? HenryCrawl's developer takes fixed-price custom scraping jobs on Contra (from $50, delivered as CSV + JSON): [Custom web scraper + clean CSV/JSON dataset](https://contra.com/s/qkB63eo3-custom-web-scraper-clean-csvjson-dataset).
