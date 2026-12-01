@@ -1,6 +1,6 @@
 # HenryCrawl E-commerce Data MCP
 
-Live e-commerce data for AI agents in one MCP server: **Amazon, eBay, 1688 / AliExpress and Rakuten**.
+Live e-commerce data for AI agents in one MCP server: **Amazon, eBay, 1688 / AliExpress and Rakuten**. The same endpoint also serves YouTube comments/transcripts, phone specs, domain lookups and company contacts; your $19 key runs those too, and they are also sold alone as $9 plans ([see below](#other-data-on-the-same-endpoint-also-sold-as-9-plans)).
 One license key, no scraping setup, no Apify account, no proxies to manage.
 
 - **$19 / month = 3,000 credits.** Amazon and eBay calls cost 1 credit per result with a **20-credit minimum per successful call** (so at most 150 such calls a month); 1688 / AliExpress and Rakuten cost 1 credit per result, minimum 2. Failed or empty calls are free.
@@ -63,7 +63,7 @@ claude mcp add --scope user --transport http henrycrawl-ecommerce https://henryc
 Streamable HTTP endpoint `https://henrycrawl-ecommerce-mcp.henrycrawl.workers.dev/mcp`. Send the key as `Authorization: Bearer <key>`, `X-API-Key: <key>`, or `?key=<key>`.
 
 ### Check that it worked
-First check the client sees the server: Claude Code `claude mcp list` (or `/mcp` in a session), Claude Desktop → Settings → Developer, Cursor → Settings → MCP. Then ask your assistant: *"How many credits do I have left?"* It should call `account_usage` (free) and answer `3000` on a fresh key. If you instead see *No HenryCrawl license key*, the header never reached the server — check the config and restart the client.
+First check the client sees the server: Claude Code `claude mcp list` (or `/mcp` in a session), Claude Desktop → Settings → Developer, Cursor → Settings → MCP. Then ask your assistant: *"How many credits do I have left?"* It should call `account_usage` (free) and answer `3000` on a fresh e-commerce key (`1000` on a YouTube or Phone & Domain key). If you instead see *This tool needs a HenryCrawl license key and none was sent*, the header never reached the server — check the config and restart the client.
 
 ## 3. Tools
 
@@ -78,6 +78,20 @@ First check the client sees the server: Claude Code `claude mcp list` (or `/mcp`
 | `account_usage` | Credits used / left this month | — | free |
 
 **Example:** asking Amazon for 3 results costs 20 credits; asking for 50 costs 50. `amazon_product` (1–5 ASINs) therefore costs 20 whenever it returns results. Asking Rakuten for 3 results costs 3.
+
+
+### Other data on the same endpoint (also sold as $9 plans)
+The same server URL also has YouTube, phone, domain and company-contact tools. Your $19 e-commerce key runs these tools too, from the same 3,000 credits. They are also sold alone: a $9 YouTube or Phone & Domain key runs only its own tools, and a call to a tool outside its plan returns the link to the right plan and costs nothing.
+
+| Tool | What it returns | Credits | Plan |
+|---|---|---|---|
+| `youtube_comments` | Comments (replies optional) of a video, Short, playlist or channel: text, likes, reply count, author, date, pinned/hearted; up to 500 per call | 1 per 100 comments | [YouTube API $9/month, 1,000 credits](https://buy.polar.sh/polar_cl_J7fPoc38ZGGEtI4yhNf1KrAKRhK5r1kXpnJhX40JNyZ) |
+| `youtube_transcript` | Transcript as plain text with title, channel, duration, language; 1 video, or up to the 10 newest of a channel/playlist (set `max_results`) | 1 per video | same |
+| `phone_specs` | 1-10 phones: chipset, RAM, storage, battery, display, cameras, weight, release date, source URL (Wikipedia, CC BY-SA) | 1 per phone | [Phone & Domain API $9/month, 1,000 credits](https://buy.polar.sh/polar_cl_OsXEChLzzgouv7mFioa9iVvPte1yNtI0dXqxz3wT1m1) |
+| `domain_lookup` | 1-100 domains: registered or likely available, registrar, created/expiry dates, nameservers, DNSSEC, A/MX/NS/TXT, SPF, DMARC | 1 per 5 domains | same |
+| `company_contacts` | 1-20 websites: emails on the company domain, phone numbers, LinkedIn/X/Facebook/Instagram/YouTube/TikTok, schema.org address | 1 per 2 domains with contacts | same |
+
+Credits round up per call (minimum 1 per successful call); failed or empty calls are free. Details: https://henrycrawl-ecommerce-mcp.henrycrawl.workers.dev/youtube-api and https://henrycrawl-ecommerce-mcp.henrycrawl.workers.dev/data-api (send `Accept: application/json` for a machine-readable version).
 
 ### Parameters
 | Tool | Required | Optional |
@@ -124,7 +138,7 @@ Every call also returns `count`, `credits_charged` and `credits_left`, so your a
 - "How many credits do I have left?"
 
 ## Errors you may see
-- *No HenryCrawl license key* → the key never reached the server; check the header and restart your client.
+- *This tool needs a HenryCrawl license key and none was sent* → the key never reached the server; check the header and restart your client.
 - *License key not found, revoked or expired* → check the key, or renew at the checkout link.
 - *Monthly quota used up* → credits reset on the 1st (UTC); you can also buy a second key.
 - *Rate limit* → max 30 calls per minute.

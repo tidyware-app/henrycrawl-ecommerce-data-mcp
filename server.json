@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.tidyware-app/henrycrawl-ecommerce-data-mcp",
   "title": "HenryCrawl E-commerce Data MCP",
-  "description": "Live Amazon, eBay, 1688/AliExpress and Rakuten product data. $19/mo license key.",
-  "version": "1.0.0",
+  "description": "Amazon, eBay, 1688, Rakuten, YouTube comments and transcripts, phone specs, domain and contact data.",
+  "version": "1.0.1",
   "websiteUrl": "https://github.com/tidyware-app/henrycrawl-ecommerce-data-mcp",
   "repository": {
     "url": "https://github.com/tidyware-app/henrycrawl-ecommerce-data-mcp",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Your HenryCrawl license key as 'Bearer <key>'. Buy at https://buy.polar.sh/polar_cl_tKZC0cGfoiqq7ub3jwCUZwIVUKzoJmAshlRrg1wyMbh",
+          "description": "Your HenryCrawl license key as 'Bearer <key>'. Plans: e-commerce $19/mo https://buy.polar.sh/polar_cl_tKZC0cGfoiqq7ub3jwCUZwIVUKzoJmAshlRrg1wyMbh · YouTube $9/mo https://buy.polar.sh/polar_cl_J7fPoc38ZGGEtI4yhNf1KrAKRhK5r1kXpnJhX40JNyZ · Phone & Domain $9/mo https://buy.polar.sh/polar_cl_OsXEChLzzgouv7mFioa9iVvPte1yNtI0dXqxz3wT1m1",
           "isRequired": true,
           "isSecret": true
         }
